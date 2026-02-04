@@ -1,0 +1,18 @@
+// Gradle init script to override Kotlin language version for all subprojects
+// This fixes plugins like sentry_flutter that use deprecated Kotlin language version 1.4
+
+allprojects {
+    afterEvaluate { project ->
+        if (project.plugins.hasPlugin("org.jetbrains.kotlin.android") || project.plugins.hasPlugin("org.jetbrains.kotlin.jvm")) {
+            project.tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach { task ->
+                // Override language version to 1.9 (minimum 1.6 required)
+                // This fixes the "Language version 1.4 is no longer supported" error
+                task.kotlinOptions {
+                    jvmTarget = "17"
+                    // Use compiler arguments to force language version
+                    freeCompilerArgs += ["-Xlanguage-version=1.9", "-Xapi-version=1.9"]
+                }
+            }
+        }
+    }
+}

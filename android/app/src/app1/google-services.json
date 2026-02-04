@@ -1,0 +1,118 @@
+{
+  "project_info": {
+    "project_number": "1064961704844",
+    "project_id": "loopspos-3d402",
+    "storage_bucket": "loopspos-3d402.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1064961704844:android:d8720651cfde26cfb20ca9",
+        "android_client_info": {
+          "package_name": "com.f2c.loopspos"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1064961704844-7frvthdvnudbl9pfbtsf1ekkrqqmifcc.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAYwNQffaksfGmEuvjjTpKOoaiHh-7XCwI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1064961704844-7frvthdvnudbl9pfbtsf1ekkrqqmifcc.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "1064961704844-vlljdip8o617345s8oguvrdsmqjpnult.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.f2c.loopspos"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1064961704844:android:e26c5c615432d719b20ca9",
+        "android_client_info": {
+          "package_name": "com.f2c.loopspos.live"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1064961704844-7frvthdvnudbl9pfbtsf1ekkrqqmifcc.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAYwNQffaksfGmEuvjjTpKOoaiHh-7XCwI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1064961704844-7frvthdvnudbl9pfbtsf1ekkrqqmifcc.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "1064961704844-vlljdip8o617345s8oguvrdsmqjpnult.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.f2c.loopspos"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1064961704844:android:8387ae72d9bd4d5db20ca9",
+        "android_client_info": {
+          "package_name": "com.f2c.loopspos.test"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1064961704844-7frvthdvnudbl9pfbtsf1ekkrqqmifcc.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAYwNQffaksfGmEuvjjTpKOoaiHh-7XCwI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1064961704844-7frvthdvnudbl9pfbtsf1ekkrqqmifcc.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "1064961704844-vlljdip8o617345s8oguvrdsmqjpnult.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.f2c.loopspos"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

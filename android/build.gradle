@@ -1,0 +1,90 @@
+// Apply script to override Kotlin language version for all subprojects
+apply from: file("gradle/kotlin-language-version.gradle")
+
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+rootProject.buildDir = '../build'
+subprojects {
+    project.buildDir = "${rootProject.buildDir}/${project.name}"
+}
+
+subprojects { project ->
+    // Configure Kotlin tasks to use JVM target 17 as they're created
+    project.tasks.whenTaskAdded { task ->
+        if (task instanceof org.jetbrains.kotlin.gradle.tasks.KotlinCompile) {
+            task.kotlinOptions {
+                jvmTarget = "17"
+            }
+        }
+    }
+    
+    // Override Kotlin language version for all subprojects to fix deprecated version issues
+    project.afterEvaluate {
+        if (project.plugins.hasPlugin("org.jetbrains.kotlin.android") || project.plugins.hasPlugin("org.jetbrains.kotlin.jvm")) {
+            // Set Kotlin language version using compiler options
+            project.tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach { task ->
+                task.kotlinOptions {
+                    jvmTarget = "17"
+                }
+                // Override language version to 1.9 (minimum 1.6 required)
+                // This fixes plugins like sentry_flutter that use deprecated language version 1.4
+                if (!task.kotlinOptions.freeCompilerArgs.any { it.startsWith("-Xlanguage-version") }) {
+                    task.kotlinOptions.freeCompilerArgs += ["-Xlanguage-version=1.9"]
+                }
+                if (!task.kotlinOptions.freeCompilerArgs.any { it.startsWith("-Xapi-version") }) {
+                    task.kotlinOptions.freeCompilerArgs += ["-Xapi-version=1.9"]
+                }
+            }
+        }
+    }
+}
+gradle.afterProject { project ->
+    if (project != rootProject && project.plugins.hasPlugin("com.android.library")) {
+        project.android {
+            if (namespace == null || namespace.isEmpty()) {
+                def manifest = file("${project.projectDir}/src/main/AndroidManifest.xml")
+                if (manifest.exists()) {
+                    def xml = new XmlParser().parse(manifest)
+                    def packageName = xml.'@package'
+                    if (packageName) {
+                        namespace = packageName
+                    }
+                }
+            }
+            buildFeatures {
+                buildConfig = true
+            }
+            compileOptions {
+                sourceCompatibility JavaVersion.VERSION_17
+                targetCompatibility JavaVersion.VERSION_17
+            }
+        }
+    }
+    // Configure Kotlin JVM target for all projects with Kotlin plugin
+    if (project != rootProject) {
+        if (project.plugins.hasPlugin("org.jetbrains.kotlin.android") || project.plugins.hasPlugin("org.jetbrains.kotlin.jvm")) {
+            if (project.plugins.hasPlugin("com.android.library") || project.plugins.hasPlugin("com.android.application")) {
+                project.android {
+                    kotlinOptions {
+                        jvmTarget = "17"
+                    }
+                }
+            }
+        }
+        // Configure all Kotlin compilation tasks to use JVM target 17
+        project.tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
+            kotlinOptions {
+                jvmTarget = "17"
+            }
+        }
+    }
+}
+
+tasks.register("clean", Delete) {
+    delete rootProject.buildDir
+}
